@@ -34,7 +34,7 @@ func (cs CursorStyle) IsVisible() bool {
 }
 
 func (cs CursorStyle) IsBlinking() bool {
-	return cs&blinkingCursor == 0
+	return cs&blinkingCursor != 0
 }
 
 func (cs CursorStyle) Hide() CursorStyle {
