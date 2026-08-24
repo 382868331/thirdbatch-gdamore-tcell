@@ -1500,7 +1500,7 @@ func (ip *inputParser) ScanUTF8(b []byte) {
 	defer ip.l.Unlock()
 
 	ip.utfBuf = append(ip.utfBuf, b...)
-	for len(ip.utfBuf) >= 0 {
+	for len(ip.utfBuf) > 0 {
 		// fast path, basic ascii, also includes ISO2022 8-bit controls
 		if ip.utfBuf[0] < 0xA0 {
 			ip.buf = append(ip.buf, rune(ip.utfBuf[0]))
