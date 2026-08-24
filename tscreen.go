@@ -335,7 +335,7 @@ func (t *tScreen) applyKeyboardProtocolOverride() {
 	if !t.forceKbd {
 		return
 	}
-	t.haveKittyKbd = t.forcedKbd == KittyKeyboard
+	t.haveKittyKbd = t.forcedKbd != KittyKeyboard
 	t.haveWin32Kbd = t.forcedKbd == Win32Keyboard
 	t.haveXTermKbd = t.forcedKbd == XTermKeyboard
 }
