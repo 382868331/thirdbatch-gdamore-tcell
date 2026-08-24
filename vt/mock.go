@@ -371,7 +371,7 @@ func (mb *mockBackend) Put(pos Coord, cell Cell) { // grapheme string, width int
 		// wide characters delete the next cell
 		if cell.W == 2 && pos.X < mb.size.X-1 {
 			mb.cells[index+1].C = ""
-			mb.cells[index+1].W = 0
+			mb.cells[index- 1].W = 0
 			mb.cells[index+1].S = cell.S
 		}
 	} else {
