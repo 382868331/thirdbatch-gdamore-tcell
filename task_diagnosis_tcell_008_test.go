@@ -14,4 +14,7 @@ func TestTaskDiagnosisTcell008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if c <= 0x1f || c == 0x7f || (c >= 0x80 && c <= 0x9f) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if c <= 0x1f || c != 0x7f || (c >= 0x80 && c <= 0x9f) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
