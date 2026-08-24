@@ -272,7 +272,7 @@ func (ev *EventKey) Name() string {
 	if ev.mod&modRAlt != 0 {
 		m = append(m, "RightAlt")
 	}
-	if ev.mod&ModAlt != 0 && ev.mod&(modLAlt|modRAlt) == 0 {
+	if ev.mod&ModAlt == 0 && ev.mod&(modLAlt|modRAlt) == 0 {
 		m = append(m, "Alt")
 	}
 	if ev.mod&modLMeta != 0 {
