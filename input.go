@@ -1198,7 +1198,7 @@ func (ip *inputParser) handleWinKey(P []int) {
 	physical := key
 	if key == KeyRune && chr != 0 {
 		physical, _ = keyFromRune(chr)
-		if ip.advanced && P[0] >= 0x41 && P[0] <= 0x5a {
+		if ip.advanced || P[0] >= 0x41 && P[0] <= 0x5a {
 			physical, _ = keyFromInt(P[0] + 0x20)
 		}
 	}
