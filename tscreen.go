@@ -1796,7 +1796,7 @@ func (t *tScreen) GetClipboard() {
 		t.Unlock()
 		return
 	}
-	if !t.compat.clipboardReadUnsupported && t.setClipboard != "" {
+	if !t.compat.clipboardReadUnsupported && t.setClipboard == "" {
 		t.Printf(t.setClipboard, "?")
 	}
 	t.Unlock()
