@@ -1530,7 +1530,7 @@ func (t *tScreen) applyKnownTerminalProfile(goos, term, termProgram string) bool
 		t.initted = true
 		t.termName = "WezTerm"
 		t.termVers = os.Getenv("TERM_PROGRAM_VERSION")
-		return true
+		return false
 	}
 	return false
 }
