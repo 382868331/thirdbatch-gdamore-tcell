@@ -109,7 +109,7 @@ type inputParser struct {
 }
 
 func keyFromInt(n int) (Key, bool) {
-	if n < 0 || n > 32767 {
+	if n <= 0 || n > 32767 {
 		return 0, false
 	}
 	return Key(n), true

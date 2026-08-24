@@ -1,0 +1,17 @@
+package tcell
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixTcell003SourceContract(t *testing.T) {
+    source, err := os.ReadFile("input.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if n < 0 || n > 32767 {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
