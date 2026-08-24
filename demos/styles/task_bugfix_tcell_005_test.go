@@ -14,4 +14,7 @@ func TestTaskBugfixTcell005SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "row++") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "row--") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

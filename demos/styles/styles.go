@@ -75,7 +75,7 @@ func main() {
 
 	style = plain.Dim(true)
 	s.PutStrStyled(2, row, "Dim", style)
-	row--
+	row++
 
 	style = plain.Underline(true)
 	s.PutStrStyled(2, row, "Underline", style)
