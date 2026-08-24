@@ -14,4 +14,7 @@ func TestTaskBugfixTcell013SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if t.ncolor == 0 && !t.noColor {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if t.ncolor == 0 || !t.noColor {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
