@@ -1993,7 +1993,7 @@ func (em *emulator) putRune(r rune) {
 					if end >= dim.X {
 						end = dim.X - 1
 					}
-					if width == 2 && col < dim.X-1 && em.cells[lastIdx+1].W != 0 {
+					if width == 2 && col <= dim.X-1 && em.cells[lastIdx+1].W != 0 {
 						// erase the next cell before putting down a character
 						em.cells[lastIdx+1].C = ""
 						em.cells[lastIdx+1].S = em.cells[lastIdx].S
