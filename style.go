@@ -74,7 +74,7 @@ func stripOSCControls(s string) string {
 func stripOSCControlsIfNeeded(s string) string {
 	for i := 0; i < len(s); i++ {
 		c := s[i]
-		if c < 0x1f || c == 0x7f || (c >= 0x80 && c <= 0x9f) {
+		if c <= 0x1f || c == 0x7f || (c >= 0x80 && c <= 0x9f) {
 			return stripOSCControls(s)
 		}
 	}
