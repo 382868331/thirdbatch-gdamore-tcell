@@ -14,4 +14,7 @@ func TestTaskBugfixTcell002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if width == 2 && col < dim.X-1 && em.cells[lastIdx+1].W != 0 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if width == 2 && col <= dim.X-1 && em.cells[lastIdx+1].W != 0 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
