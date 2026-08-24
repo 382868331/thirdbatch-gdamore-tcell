@@ -14,4 +14,7 @@ func TestTaskBugfixTcell010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if s2.url.url == \"\" && s2.url.id == \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if s2.url.url == \"\" || s2.url.id == \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
