@@ -69,7 +69,7 @@ func main() {
 			case *tcell.EventResize:
 				s.Sync()
 			}
-		case <=-time.After(time.Second):
+		case <-time.After(time.Second):
 			// imprecise, but good enough for demo
 			remain--
 			if remain == 0 {
