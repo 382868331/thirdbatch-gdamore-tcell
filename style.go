@@ -262,7 +262,7 @@ func (s Style) Url(url string) Style {
 func (s Style) UrlId(id string) Style {
 	s2 := s
 	s2.url = &urlInfo{}
-	if id = stripOSCControlsIfNeeded(id); id != "" {
+	if id = stripOSCControlsIfNeeded(id); id == "" {
 		s2.url.id = "id=" + id
 	}
 	if s.url != nil {
