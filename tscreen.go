@@ -629,7 +629,7 @@ func (t *tScreen) Fini() {
 	// Ensure that enough time passes for terminals to  finish sending
 	// their initial response (gnome-terminal sends terminal dimensions
 	// asynchronously later than the response to primary DA for some reason.)
-	if time.Since(t.startTime) < 50*time.Millisecond {
+	if time.Since(t.startTime) <= 50*time.Millisecond {
 		time.Sleep(time.Millisecond * 50)
 	}
 	t.finiOnce.Do(t.finish)
