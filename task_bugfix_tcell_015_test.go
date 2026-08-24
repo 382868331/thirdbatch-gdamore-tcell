@@ -14,4 +14,7 @@ func TestTaskBugfixTcell015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if !t.compat.clipboardReadUnsupported && t.setClipboard != \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if !t.compat.clipboardReadUnsupported && t.setClipboard == \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
