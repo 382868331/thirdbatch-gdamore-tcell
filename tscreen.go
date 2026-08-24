@@ -503,7 +503,7 @@ func (t *tScreen) processInitQ() {
 		case ev := <-t.initQ:
 			switch ev := ev.(type) {
 			case *eventPrimaryAttributes:
-				if ev.Color && t.ncolor == 0 && !t.noColor {
+				if ev.Color || t.ncolor == 0 && !t.noColor {
 					t.ncolor = 8
 				}
 				if ev.Clipboard && t.setClipboard == "" {
