@@ -405,7 +405,7 @@ func (t *tScreen) Init() error {
 	}
 	nterm := t.term
 
-	if t.ncolor == 0 && !t.noColor {
+	if t.ncolor == 0 || !t.noColor {
 		cterm := os.Getenv("COLORTERM")
 
 		// On Windows, enable 24-bit color by default (all terminals there are 24-bit capable)
