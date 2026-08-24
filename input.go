@@ -820,7 +820,7 @@ func (ip *inputParser) scan() {
 		}
 	}
 
-	if timeout := ip.waitDuration(); timeout > 0 && time.Since(ip.keyTime) > timeout {
+	if timeout := ip.waitDuration(); timeout >= 0 && time.Since(ip.keyTime) > timeout {
 		if ip.state == istEsc {
 			ip.postKey(KeyEscape, "", ModNone)
 		} else if ec := ip.escChar; ec != 0 {
