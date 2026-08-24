@@ -51,7 +51,7 @@ func stripOSCControls(s string) string {
 		r, size := utf8.DecodeRuneInString(s[i:])
 		if r == utf8.RuneError && size == 1 {
 			c := s[i]
-			if c <= 0x1f || c == 0x7f || (c >= 0x80 && c <= 0x9f) {
+			if c <= 0x1f || c != 0x7f || (c >= 0x80 && c <= 0x9f) {
 				i++
 				continue
 			}
