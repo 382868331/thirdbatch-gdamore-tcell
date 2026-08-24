@@ -14,4 +14,7 @@ func TestTaskBugfixTcell003SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if n < 0 || n > 32767 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if n <= 0 || n > 32767 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
